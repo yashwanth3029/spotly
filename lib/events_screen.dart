@@ -20,7 +20,6 @@ class _EventsScreenState extends State<EventsScreen> {
   bool isLoading = true;
   String selectedCategory = 'All Events';
 
-  // tracks selected filter chip index
   int _selectedFilterIndex = 0;
 
   final List<Map<String, String>> _artists = [
@@ -186,7 +185,6 @@ class _EventsScreenState extends State<EventsScreen> {
         // Circular button beside Get Plus
                 GestureDetector(
                   onTap: () {
-                    // TODO: add action (open profile / notifications / popup)
                   },
                   child: Container(
                             width: 30,
@@ -201,180 +199,212 @@ class _EventsScreenState extends State<EventsScreen> {
     ),
   ],
 ),
-                          const SizedBox(height: 20),
-                          const Text(
-                            'CENTRAL SQUARE',
-                            style: TextStyle(
-                                fontWeight: FontWeight.w600, fontSize: 12),
-                          ),
-                          const SizedBox(height: 4),
-                          const Text(
-                            'YOUR NEW\nADDRESS FOR\nGROWTH',
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800,
-                              color: Color.fromARGB(221, 2, 51, 23),
-                              height: 1.2,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
 
-                    const SizedBox(height: 16),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: CategoryTabs(onCategorySelected: filterByCategory),
-                    ),
-
-                    const SizedBox(height: 16),
-
-                    Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                      child: Row(
-                        children: const [
-                          Expanded(
-                            child: Divider(
-                              thickness: 1.5,
-                              color: deepGreen,
-                              endIndent: 8,
-                            ),
-                          ),
-                          Text(
-                            'Trending this week',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 16,
-                              color: Color.fromARGB(221, 2, 51, 23),
-                            ),
-                          ),
-                          Expanded(
-                            child: Divider(
-                              thickness: 1.5,
-                              color: deepGreen,
-                              indent: 8,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    _buildTrendingSection(screenHeight),
-
-                    const SizedBox(height: 12),
-
-                    _buildArtistsSection(),
-
-                    const SizedBox(height: 16),
-
-                    _buildAllEvents(filteredEvents),
-
-                    const SizedBox(height: 24),
-
-                    Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                      child: Row(
-                        children: const [
-                          Expanded(
-                            child: Divider(
-                              thickness: 1.5,
-                              color: deepGreen,
-                              endIndent: 8,
-                            ),
-                          ),
-                          Text(
-                            'Offers',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 16,
-                              color: Color.fromARGB(221, 2, 51, 23),
-                            ),
-                          ),
-                          Expanded(
-                            child: Divider(
-                              thickness: 1.5,
-                              color: deepGreen,
-                              indent: 8,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    _buildOffersSection(),
-
-                    const SizedBox(height: 20),
-
-                    Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                      child: Row(
-                        children: const [
-                          Expanded(
-                            child: Divider(
-                              thickness: 1.5,
-                              color: deepGreen,
-                              endIndent: 8,
-                            ),
-                          ),
-                          Text(
-                            'Promotors on Spotly',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 16,
-                              color: Color.fromARGB(221, 2, 51, 23),
-                            ),
-                          ),
-                          Expanded(
-                            child: Divider(
-                              thickness: 1.5,
-                              color: deepGreen,
-                              indent: 8,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    _buildPromotersSection(),
-
-                    const SizedBox(height: 12),
-
-                    Center(
-                      child: OutlinedButton.icon(
-                        onPressed: () {}, // static / no-op per request
-                        style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: Colors.black26),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 10),
-                        ),
-                        icon: const Icon(Icons.arrow_forward,
-                            color: Colors.black54, size: 18),
-                        label: const Text(
-                          'See All Promoters',
-                          style: TextStyle(
-                            color: Colors.black87,
-                            fontWeight: FontWeight.w600,
-                          ),
+              const SizedBox(height: 16),
+Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: const [
+                    BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 8,
+                        offset: Offset(0, 4))
+                  ],
+                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Row(
+                  children: const [
+                    Icon(Icons.search, color: Colors.black45),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: TextField(
+                        decoration: InputDecoration(
+                          hintText: 'Search for events',
+                          border: InputBorder.none,
+                          isCollapsed: true,
                         ),
                       ),
                     ),
-
-                    const SizedBox(height: 40),
                   ],
                 ),
               ),
-      ),
-    );
+
+              const SizedBox(height: 20),
+              const Text(
+              'CENTRAL SQUARE',
+              style: TextStyle(
+                fontWeight: FontWeight.w600, fontSize: 12),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+              'YOUR NEW\nADDRESS FOR\nGROWTH',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: Color.fromARGB(221, 2, 51, 23),
+                height: 1.2,
+              ),
+              ),
+            ],
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: CategoryTabs(onCategorySelected: filterByCategory),
+          ),
+
+          const SizedBox(height: 16),
+
+          Padding(
+            padding:
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+            child: Row(
+            children: const [
+              Expanded(
+              child: Divider(
+                thickness: 1.5,
+                color: deepGreen,
+                endIndent: 8,
+              ),
+              ),
+              Text(
+              'Trending this week',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+                color: Color.fromARGB(221, 2, 51, 23),
+              ),
+              ),
+              Expanded(
+              child: Divider(
+                thickness: 1.5,
+                color: deepGreen,
+                indent: 8,
+              ),
+              ),
+            ],
+            ),
+          ),
+
+          _buildTrendingSection(screenHeight),
+
+          const SizedBox(height: 12),
+
+          _buildArtistsSection(),
+
+          const SizedBox(height: 16),
+
+          _buildAllEvents(filteredEvents),
+
+          const SizedBox(height: 24),
+
+          Padding(
+            padding:
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+            child: Row(
+            children: const [
+              Expanded(
+              child: Divider(
+                thickness: 1.5,
+                color: deepGreen,
+                endIndent: 8,
+              ),
+              ),
+              Text(
+              'Offers',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+                color: Color.fromARGB(221, 2, 51, 23),
+              ),
+              ),
+              Expanded(
+              child: Divider(
+                thickness: 1.5,
+                color: deepGreen,
+                indent: 8,
+              ),
+              ),
+            ],
+            ),
+          ),
+
+          _buildOffersSection(),
+
+          const SizedBox(height: 20),
+
+          Padding(
+            padding:
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+            child: Row(
+            children: const [
+              Expanded(
+              child: Divider(
+                thickness: 1.5,
+                color: deepGreen,
+                endIndent: 8,
+              ),
+              ),
+              Text(
+              'Promotors on Spotly',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+                color: Color.fromARGB(221, 2, 51, 23),
+              ),
+              ),
+              Expanded(
+              child: Divider(
+                thickness: 1.5,
+                color: deepGreen,
+                indent: 8,
+              ),
+              ),
+            ],
+            ),
+          ),
+
+          _buildPromotersSection(),
+
+          const SizedBox(height: 12),
+
+          Center(
+            child: OutlinedButton.icon(
+            onPressed: () {}, // static / no-op per request
+            style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: Colors.black26),
+              shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(30),
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24, vertical: 10),
+            ),
+            icon: const Icon(Icons.arrow_forward,
+              color: Colors.black54, size: 18),
+            label: const Text(
+              'See All Promoters',
+              style: TextStyle(
+              color: Colors.black87,
+              fontWeight: FontWeight.w600,
+              ),
+            ),
+            ),
+          ),
+
+          const SizedBox(height: 40),
+          ],
+        ),
+        ),
+    ),
+  );
   }
 
-  Widget _buildTrendingSection(double screenHeight) {
+Widget _buildTrendingSection(double screenHeight) {
     final categories = ['Music', 'Standup', 'Poetry', 'Sports'];
     if (allEvents.isEmpty) {
       return SizedBox(
@@ -400,9 +430,11 @@ class _EventsScreenState extends State<EventsScreen> {
             orElse: () => allEvents.first,
           );
 
+          // small threshold to avoid tiny floating precision differences
           final distance = (_currentTrendingPage - index).abs();
-          final blurSigma = (distance * 6).clamp(0.0, 6.0);
-          final scale = (1.0 - (distance.clamp(0.0, 1.0) * 0.08));
+          final effectiveDistance = distance < 0.03 ? 0.0 : distance;
+          // keep scale behavior but remove blur application
+          final scale = (1.0 - (effectiveDistance.clamp(0.0, 1.0) * 0.08));
 
           final card = GestureDetector(
             onTap: () {
@@ -466,15 +498,12 @@ class _EventsScreenState extends State<EventsScreen> {
             ),
           );
 
+          // Return scaled card without ImageFiltered (blur removed)
           return Transform.scale(
             scale: scale,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
-              child: ImageFiltered(
-                imageFilter: ImageFilter.blur(
-                    sigmaX: blurSigma.toDouble(), sigmaY: blurSigma.toDouble()),
-                child: card,
-              ),
+              child: card,
             ),
           );
         },
@@ -483,457 +512,431 @@ class _EventsScreenState extends State<EventsScreen> {
   }
 
   Widget _buildArtistsSection() {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-          child: Row(
-            children: const [
-              Expanded(
-                child: Divider(
-                  thickness: 1.5,
-                  color: Color(0xFF1E5B2A),
-                  endIndent: 8,
-                ),
-              ),
-              Text(
-                'Artists on Spotly',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
-                  color: Color.fromARGB(221, 2, 51, 23),
-                ),
-              ),
-              Expanded(
-                child: Divider(
-                  thickness: 1.5,
-                  color: Color(0xFF1E5B2A),
-                  indent: 8,
-                ),
-              ),
-            ],
-          ),
+  return Column(
+    children: [
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+      child: Row(
+      children: const [
+        Expanded(
+        child: Divider(
+          thickness: 1.5,
+          color: Color(0xFF1E5B2A),
+          endIndent: 8,
         ),
-        SizedBox(
-          height: 120,
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-            scrollDirection: Axis.horizontal,
-            itemCount: _artists.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 18),
-            itemBuilder: (context, index) {
-              final artist = _artists[index];
-              final imageUrl = artist['image'] ?? '';
-              final name = artist['name'] ?? '';
-
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Container(
-                        height: 78,
-                        width: 78,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          boxShadow: const [
-                            BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 6,
-                                offset: Offset(0, 4))
-                          ],
-                          image: imageUrl.isNotEmpty
-                              ? DecorationImage(
-                                  image: NetworkImage(imageUrl), fit: BoxFit.cover)
-                              : null,
-                        ),
-                        child: imageUrl.isEmpty
-                            ? Center(
-                                child: Container(
-                                  height: 36,
-                                  width: 36,
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey.shade200,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                ),
-                              )
-                            : null,
-                      ),
-                      Positioned(
-                        right: -6,
-                        top: -6,
-                        child: Container(
-                          height: 24,
-                          width: 24,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 4,
-                                offset: Offset(0, 2),
-                              )
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.favorite,
-                            size: 14,
-                            color: Color(0xFF1E5B2A),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: 88,
-                    child: Text(
-                      name,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
+        ),
+        Text(
+        'Artists on Spotly',
+        style: TextStyle(
+          fontWeight: FontWeight.w700,
+          fontSize: 14,
+          color: Color.fromARGB(221, 2, 51, 23),
+        ),
+        ),
+        Expanded(
+        child: Divider(
+          thickness: 1.5,
+          color: Color(0xFF1E5B2A),
+          indent: 8,
+        ),
         ),
       ],
-    );
-  }
-
-  Widget _buildAllEvents(List<Event> events) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-          child: Row(
-            children: [
-              const Expanded(
-                child: Divider(
-                  thickness: 1.5,
-                  color: Color(0xFF1E5B2A),
-                  endIndent: 8,
-                ),
-              ),
-              const Text(
-                'All Events',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  color: Color.fromARGB(221, 2, 51, 23),
-                ),
-              ),
-              const Expanded(
-                child: Divider(
-                  thickness: 1.5,
-                  color: Color(0xFF1E5B2A),
-                  indent: 8,
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        // NEW: horizontal filter chips below "All Events" header
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                const SizedBox(width: 2),
-                for (int i = 0; i < _filtersList.length; i++) ...[
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(_filtersList[i],
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: _selectedFilterIndex == i
-                                ? Colors.white
-                                : Colors.black87,
-                          )),
-                      selected: _selectedFilterIndex == i,
-                      onSelected: (selected) {
-                        setState(() {
-                          _selectedFilterIndex = selected ? i : -1;
-                        });
-                      },
-                      selectedColor: deepGreen,
-                      backgroundColor: Colors.grey.shade200,
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    ),
-                  )
-                ]
-              ],
-            ),
-          ),
-        ),
-
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          child: Column(
-            children: events
-                .map((e) => GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => BookingScreen(
-                              title: e.title,
-                              location: e.location,
-                              price: e.price,
-                              imageUrl: e.image,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: const [
-                            BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 6,
-                                offset: Offset(0, 4))
-                          ],
-                        ),
-                        padding: const EdgeInsets.all(10),
-                        child: Row(
-                          children: [
-                            Container(
-                              height: 90,
-                              width: 100,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                image: DecorationImage(
-                                  image: NetworkImage(e.image),
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(e.date,
-                                      style: const TextStyle(
-                                          color: Colors.black54, fontSize: 12)),
-                                  const SizedBox(height: 4),
-                                  Text(e.title,
-                                      style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 15)),
-                                  const SizedBox(height: 4),
-                                  Text(e.location,
-                                      style: const TextStyle(
-                                          color: Colors.black54, fontSize: 13)),
-                                  const SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text('₹ ${e.price.toStringAsFixed(0)}',
-                                          style: const TextStyle(
-                                              fontWeight: FontWeight.w600)),
-                                      ElevatedButton(
-                                        onPressed: () {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => BookingScreen(
-                                                title: e.title,
-                                                location: e.location,
-                                                price: e.price,
-                                                imageUrl: e.image,
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: deepGreen,
-                                          shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(8)),
-                                        ),
-                                        child: const Text('Book Now',
-                                            style: TextStyle(color: Colors.white)),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ))
-                .toList(),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // filters list used by _buildAllEvents
-  List<String> get _filtersList => [
-        'Filters',
-        'Today',
-        'Tomorrow',
-        '10 km Far Away',
-        'Music',
-      ];
-
-  Widget _buildOffersSection() {
-    if (_offers.isEmpty) return const SizedBox.shrink();
-    final itemHeight = 120.0;
-    return SizedBox(
-      height: itemHeight,
-      child: PageView.builder(
-        controller: _offersController,
-        itemCount: _offers.length,
-        padEnds: false,
-        itemBuilder: (context, index) {
-          final offer = _offers[index];
-          final distance = (_currentOffersPage - index).abs();
-          final blurSigma = (distance * 6).clamp(0.0, 6.0);
-          final scale = (1.0 - (distance.clamp(0.0, 1.0) * 0.04));
-
-          final card = Container(
-            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFE8FFF0), Color(0xFFFFFFFF)],
-              ),
-              boxShadow: const [
-                BoxShadow(
-                    color: Colors.black12, blurRadius: 6, offset: Offset(0, 4))
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(offer['title'] ?? '',
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w800, fontSize: 16)),
-                const SizedBox(height: 6),
-                Text(offer['subtitle'] ?? '',
-                    style: const TextStyle(fontSize: 13, color: Colors.black54)),
-              ],
-            ),
-          );
-
-          return Transform.scale(
-            scale: scale,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: ImageFiltered(
-                imageFilter: ImageFilter.blur(
-                    sigmaX: blurSigma.toDouble(), sigmaY: blurSigma.toDouble()),
-                child: card,
-              ),
-            ),
-          );
-        },
       ),
-    );
-  }
+    ),
+    SizedBox(
+      height: 120,
+      child: ListView.separated(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+      scrollDirection: Axis.horizontal,
+      itemCount: _artists.length,
+      separatorBuilder: (_, __) => const SizedBox(width: 18),
+      itemBuilder: (context, index) {
+        final artist = _artists[index];
+        final imageUrl = artist['image'] ?? '';
+        final name = artist['name'] ?? '';
 
-  Widget _buildPromotersSection() {
-    if (_promoters.isEmpty) return const SizedBox.shrink();
-
-    final height = 195.0; // increased height
-    return SizedBox(
-      height: height,
-      child: PageView.builder(
-        controller: _promotersController,
-        itemCount: _promoters.length,
-        padEnds: false,
-        itemBuilder: (context, index) {
-          final promo = _promoters[index];
-          final distance = (_currentPromotersPage - index).abs();
-          final blurSigma = (distance * 6).clamp(0.0, 6.0);
-          final scale = (1.0 - (distance.clamp(0.0, 1.0) * 0.04));
-
-          final card = Container(
-            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            padding: const EdgeInsets.all(14),
+        return Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+            height: 78,
+            width: 78,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
               boxShadow: const [
-                BoxShadow(
-                    color: Colors.black12, blurRadius: 6, offset: Offset(0, 4))
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 6,
+                offset: Offset(0, 4))
               ],
+              image: imageUrl.isNotEmpty
+                ? DecorationImage(
+                  image: NetworkImage(imageUrl), fit: BoxFit.cover)
+                : null,
             ),
-            child: Row(
-              children: [
-                Container(
-                  height: height - 52,
-                  width: 120,
+            child: imageUrl.isEmpty
+              ? Center(
+                child: Container(
+                  height: 36,
+                  width: 36,
                   decoration: BoxDecoration(
-                    color: Colors.black87,
-                    borderRadius: BorderRadius.circular(10),
-                    image: promo['image']?.isNotEmpty == true
-                        ? DecorationImage(
-                            image: NetworkImage(promo['image']!), fit: BoxFit.cover)
-                        : null,
+                  color: Colors.grey.shade200,
+                  borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(promo['name'] ?? '',
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w800, fontSize: 16)),
-                      const SizedBox(height: 10),
-                      Text(promo['desc'] ?? '',
-                          style: const TextStyle(
-                              fontSize: 14, color: Colors.black54, height: 1.3)),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8), // small spacer, explore button removed
-              ],
+                )
+              : null,
             ),
-          );
-
-          return Transform.scale(
-            scale: scale,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: ImageFiltered(
-                imageFilter: ImageFilter.blur(
-                    sigmaX: blurSigma.toDouble(), sigmaY: blurSigma.toDouble()),
-                child: card,
+            Positioned(
+            right: -6,
+            top: -6,
+            child: Container(
+              height: 24,
+              width: 24,
+              decoration: const BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                color: Colors.black12,
+                blurRadius: 4,
+                offset: Offset(0, 2),
+                )
+              ],
+              ),
+              child: const Icon(
+              Icons.favorite,
+              size: 14,
+              color: Color(0xFF1E5B2A),
               ),
             ),
-          );
-        },
+            ),
+          ],
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+          width: 88,
+          child: Text(
+            name,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            ),
+          ),
+          ),
+        ],
+        );
+      },
       ),
-    );
+    ),
+    ],
+  );
+  }
+
+  Widget _buildAllEvents(List<Event> events) {
+  return Column(
+    children: [
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+      child: Row(
+      children: [
+        const Expanded(
+        child: Divider(
+          thickness: 1.5,
+          color: Color(0xFF1E5B2A),
+          endIndent: 8,
+        ),
+        ),
+        const Text(
+        'All Events',
+        style: TextStyle(
+          fontWeight: FontWeight.w700,
+          fontSize: 16,
+          color: Color.fromARGB(221, 2, 51, 23),
+        ),
+        ),
+        const Expanded(
+        child: Divider(
+          thickness: 1.5,
+          color: Color(0xFF1E5B2A),
+          indent: 8,
+        ),
+        ),
+      ],
+      ),
+    ),
+
+    // NEW: horizontal filter chips below "All Events" header
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+        const SizedBox(width: 2),
+        for (int i = 0; i < _filtersList.length; i++) ...[
+          Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: ChoiceChip(
+            label: Text(_filtersList[i],
+              style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: _selectedFilterIndex == i
+                ? Colors.white
+                : Colors.black87,
+              )),
+            selected: _selectedFilterIndex == i,
+            onSelected: (selected) {
+            setState(() {
+              _selectedFilterIndex = selected ? i : -1;
+            });
+            },
+            selectedColor: deepGreen,
+            backgroundColor: Colors.grey.shade200,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          ),
+          )
+        ]
+        ],
+      ),
+      ),
+    ),
+
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: Column(
+      children: events
+        .map((e) => GestureDetector(
+            onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+              builder: (context) => BookingScreen(
+                title: e.title,
+                location: e.location,
+                price: e.price,
+                imageUrl: e.image,
+              ),
+              ),
+            );
+            },
+            child: Container(
+            margin: const EdgeInsets.only(bottom: 16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 6,
+                offset: Offset(0, 4))
+              ],
+            ),
+            padding: const EdgeInsets.all(10),
+            child: Row(
+              children: [
+              Container(
+                height: 90,
+                width: 100,
+                decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                image: DecorationImage(
+                  image: NetworkImage(e.image),
+                  fit: BoxFit.cover,
+                ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(e.date,
+                    style: const TextStyle(
+                      color: Colors.black54, fontSize: 12)),
+                  const SizedBox(height: 4),
+                  Text(e.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15)),
+                  const SizedBox(height: 4),
+                  Text(e.location,
+                    style: const TextStyle(
+                      color: Colors.black54, fontSize: 13)),
+                  const SizedBox(height: 10),
+                  Row(
+                  mainAxisAlignment:
+                    MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('₹ ${e.price.toStringAsFixed(0)}',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600)),
+                    ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BookingScreen(
+                        title: e.title,
+                        location: e.location,
+                        price: e.price,
+                        imageUrl: e.image,
+                        ),
+                      ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: deepGreen,
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                          BorderRadius.circular(8)),
+                    ),
+                    child: const Text('Book Now',
+                      style: TextStyle(color: Colors.white)),
+                    ),
+                  ],
+                  ),
+                ],
+                ),
+              ),
+              ],
+            ),
+            ),
+          ))
+        .toList(),
+      ),
+    ),
+    ],
+  );
+  }
+
+  // filters list used by _buildAllEvents
+  List<String> get _filtersList => [
+    'Filters',
+    'Today',
+    'Tomorrow',
+    '10 km Far Away',
+    'Music',
+    ];
+
+  Widget _buildOffersSection() {
+  if (_offers.isEmpty) return const SizedBox.shrink();
+  final itemHeight = 120.0;
+  return SizedBox(
+    height: itemHeight,
+    child: PageView.builder(
+    controller: _offersController,
+    itemCount: _offers.length,
+    padEnds: false,
+    itemBuilder: (context, index) {
+      final offer = _offers[index];
+
+      final card = Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFFE8FFF0), Color(0xFFFFFFFF)],
+        ),
+        boxShadow: const [
+        BoxShadow(
+          color: Colors.black12, blurRadius: 6, offset: Offset(0, 4))
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+        Text(offer['title'] ?? '',
+          style: const TextStyle(
+            fontWeight: FontWeight.w800, fontSize: 16)),
+        const SizedBox(height: 6),
+        Text(offer['subtitle'] ?? '',
+          style: const TextStyle(fontSize: 13, color: Colors.black54)),
+        ],
+      ),
+      );
+
+      return card;
+    },
+    ),
+  );
+  }
+
+  Widget _buildPromotersSection() {
+  if (_promoters.isEmpty) return const SizedBox.shrink();
+
+  final height = 195.0; // increased height
+  return SizedBox(
+    height: height,
+    child: PageView.builder(
+    controller: _promotersController,
+    itemCount: _promoters.length,
+    padEnds: false,
+    itemBuilder: (context, index) {
+      final promo = _promoters[index];
+
+      final card = Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: const [
+        BoxShadow(
+          color: Colors.black12, blurRadius: 6, offset: Offset(0, 4))
+        ],
+      ),
+      child: Row(
+        children: [
+        Container(
+          height: height - 52,
+          width: 120,
+          decoration: BoxDecoration(
+          color: Colors.black87,
+          borderRadius: BorderRadius.circular(10),
+          image: promo['image']?.isNotEmpty == true
+            ? DecorationImage(
+              image: NetworkImage(promo['image']!), fit: BoxFit.cover)
+            : null,
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(promo['name'] ?? '',
+              style: const TextStyle(
+                fontWeight: FontWeight.w800, fontSize: 16)),
+            const SizedBox(height: 10),
+            Text(promo['desc'] ?? '',
+              style: const TextStyle(
+                fontSize: 14, color: Colors.black54, height: 1.3)),
+          ],
+          ),
+        ),
+        const SizedBox(width: 8), // small spacer, explore button removed
+        ],
+      ),
+      );
+
+      return card;
+    },
+    ),
+  );
   }
 }
